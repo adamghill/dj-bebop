@@ -36,6 +36,7 @@ dependencies = [
 Homepage = "https://github.com/adamghill/dj-bebop"
 Source = "https://github.com/adamghill/dj-bebop"
 Issues = "https://github.com/adamghill/dj-bebop/issues"
+Changelog = "https://github.com/adamghill/dj-bebop/blob/main/CHANGELOG.md"
 
 [project.optional-dependencies]
 # Development server only: never needed (or wanted) in production.
