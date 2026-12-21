@@ -1,0 +1,66 @@
+name: test
+
+# This repo is private, so its Actions minutes come from the monthly quota: CI runs only when
+# started by hand (Actions > test > Run workflow). `just check` and `just matrix` are the gate
+# before a PR merges (django-lib-conventions' docs/conventions.md, "test.yml").
+#
+# dj-bebop is tested against the released libraries, as its users get them: --no-sources skips
+# [tool.uv.sources] (the sibling checkouts `just matrix` uses). dj-mint and dj-fresco aren't on
+# PyPI yet, so `test` and `build` are off (`if: false`) until they're released.
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    if: false # until dj-mint and dj-fresco are on PyPI; then delete this line
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { python: "3.11", django: "django>=5.2,<6.0" }
+          - { python: "3.12", django: "django>=5.2,<6.0" }
+          - { python: "3.12", django: "django>=6.0,<6.1" }
+          - { python: "3.13", django: "django>=5.2,<6.0" }
+          - { python: "3.13", django: "django>=6.0,<6.1" }
+          - { python: "3.13", django: "django>=6.1,<7.0" }
+          - { python: "3.14", django: "django>=6.0,<6.1" }
+          - { python: "3.14", django: "django>=6.1,<7.0" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install package + Django (released libraries)
+        run: uv pip install --no-sources -e . --group dev "${{ matrix.django }}"
+      - name: Run tests
+        run: python -m pytest
+
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: Lint Python
+        run: |
+          uvx ruff check src tests bench ci noxfile.py
+          uvx ruff format --check src tests bench ci noxfile.py
+
+  build:
+    if: false # until dj-mint and dj-fresco are on PyPI: installing the wheel resolves them there
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: Build sdist and wheel
+        run: uv build --no-sources
+      - name: Install the wheel and import the app
+        run: |
+          uv venv /tmp/wheel-check
+          uv pip install --python /tmp/wheel-check dist/*.whl
+          /tmp/wheel-check/bin/python -c "import dj_bebop, dj_bebop.apps"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/

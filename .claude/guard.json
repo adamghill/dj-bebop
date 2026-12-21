@@ -1,0 +1,14 @@
+{
+  "protected_calls": [
+    "assert_same_as_stock(",
+    "differential(",
+    "with stock()"
+  ],
+  "also_check": [
+    "../dj-mint",
+    "../dj-fresco",
+    "../dj-spry",
+    "../dj-encore",
+    "../django-lib-conventions"
+  ]
+}

@@ -1,0 +1,56 @@
+import? '../django-lib-conventions/django-suite.justfile'
+
+src := "src/dj_bebop"
+
+# List commands
+_default:
+    just --list --unsorted --justfile {{ justfile() }}
+
+# Install dependencies (sibling checkouts, editable; builds dj-mint's Rust extension)
+sync:
+    uv sync
+    uvx prek install
+
+# dj-bebop tests, including the admin identity check
+test *ARGS:
+    .venv/bin/python -m pytest {{ ARGS }}
+
+# The CI matrix (python x django) locally, via nox + uv, against the sibling checkouts.
+# e.g. `just matrix -s tests-3.13`
+matrix *ARGS="-s tests":
+    uvx nox {{ ARGS }}
+
+# Admin page timings: stock vs dj-mint vs dj-fresco vs dj-bebop
+bench *ARGS:
+    .venv/bin/python bench/admin_bench.py {{ ARGS }}
+
+# Django's own benchmarks (django-asv): stock vs dj-bebop. `--quick`, `--all`, `--bench REGEX`
+bench-asv *ARGS:
+    .venv/bin/python bench/asv_bench.py {{ ARGS }}
+
+# Lint Python
+lint:
+    .venv/bin/ruff check src tests bench ci noxfile.py
+    .venv/bin/ruff format --check src tests bench ci noxfile.py
+
+# Format Python
+fmt:
+    .venv/bin/ruff format src tests bench ci noxfile.py
+    .venv/bin/ruff check --fix src tests bench ci noxfile.py
+
+# Type-check the package code with ty (tests are left out: Django's dynamic attributes)
+type *ARGS="src":
+    .venv/bin/ty check {{ ARGS }}
+
+# Lint, type-check and test: run before you commit
+check: lint type test
+
+# Build the sdist and wheel into dist/
+build:
+    rm -rf dist && uv build
+
+# Django's own test suite: test-django-suite, test-django-suite-all (django-lib-conventions'
+# django-suite.justfile)
+suite_settings := "djbebop_sqlite"
+suite_runtests_args := "--parallel=auto"
+suite_packages := '-e "$ROOT/../dj-mint" -e "$ROOT/../dj-fresco"'

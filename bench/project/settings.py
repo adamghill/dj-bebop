@@ -1,0 +1,71 @@
+"""Benchmark project. BENCH_MODE picks which libraries are in INSTALLED_APPS:
+
+stock      plain Django
+mint       + dj_mint
+fresco     + dj_fresco
+bebop     + dj_bebop (both)
+"""
+
+import os
+
+MODES = {
+    "stock": [],
+    "mint": ["dj_mint"],
+    "fresco": ["dj_fresco"],
+    "bebop": ["dj_bebop"],
+}
+MODE = os.environ.get("BENCH_MODE", "stock")
+
+SECRET_KEY = "bench"
+DEBUG = False
+ALLOWED_HOSTS = ["testserver"]
+USE_TZ = True
+TIME_ZONE = "America/New_York"
+USE_I18N = True
+LANGUAGE_CODE = "en-us"
+ROOT_URLCONF = "project.urls"
+DEFAULT_AUTO_FIELD = "django.db.models.AutoField"
+PASSWORD_HASHERS = ["django.contrib.auth.hashers.MD5PasswordHasher"]
+
+INSTALLED_APPS = [
+    "django.contrib.admin",
+    "django.contrib.auth",
+    "django.contrib.contenttypes",
+    "django.contrib.sessions",
+    "django.contrib.messages",
+    "django.contrib.staticfiles",
+    "project.shop",
+    *MODES[MODE],
+]
+
+MIDDLEWARE = [
+    "django.middleware.security.SecurityMiddleware",
+    "django.contrib.sessions.middleware.SessionMiddleware",
+    "django.middleware.common.CommonMiddleware",
+    "django.middleware.csrf.CsrfViewMiddleware",
+    "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "django.contrib.messages.middleware.MessageMiddleware",
+]
+
+TEMPLATES = [
+    {
+        "BACKEND": "django.template.backends.django.DjangoTemplates",
+        "APP_DIRS": True,
+        "OPTIONS": {
+            "context_processors": [
+                "django.template.context_processors.request",
+                "django.contrib.auth.context_processors.auth",
+                "django.contrib.messages.context_processors.messages",
+            ],
+        },
+    }
+]
+
+DATABASES = {
+    "default": {
+        "ENGINE": "django.db.backends.sqlite3",
+        "NAME": os.environ.get("BENCH_DB", ":memory:"),
+    }
+}
+
+STATIC_URL = "/static/"

@@ -1,0 +1,22 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# tooling
+.nox/
+.pytest_cache/
+.ruff_cache/
+.hypothesis/
+.cache/
+bench*.json
+
+# repos that aren't public yet (see REPOS.md)
+REPOS.local.md
+
+# editor
+.idea/
+.vscode/
