@@ -28,10 +28,11 @@ jobs:
           - { python: "3.14", django: "django>=6.0,<6.1" }
           - { python: "3.14", django: "django>=6.1,<7.0" }
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v5
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
         with:
           python-version: ${{ matrix.python }}
+          activate-environment: true
       - name: Install package + Django (released libraries)
         run: uv pip install --no-sources -e . --group dev "${{ matrix.django }}"
       - name: Run tests
@@ -40,8 +41,8 @@ jobs:
   lint:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v5
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
       - name: Lint Python
         run: |
           uvx ruff check src tests bench ci noxfile.py
@@ -51,8 +52,8 @@ jobs:
     if: false # until dj-mint and dj-fresco are on PyPI: installing the wheel resolves them there
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v5
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
       - name: Build sdist and wheel
         run: uv build --no-sources
       - name: Install the wheel and import the app
@@ -60,7 +61,7 @@ jobs:
           uv venv /tmp/wheel-check
           uv pip install --python /tmp/wheel-check dist/*.whl
           /tmp/wheel-check/bin/python -c "import dj_bebop, dj_bebop.apps"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: dist
           path: dist/
