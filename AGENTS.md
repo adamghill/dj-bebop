@@ -59,3 +59,7 @@ just test-django-suite-all  # the same on Django 5.2, 6.0 and 6.1
 
 The README's benchmark tables say when they were measured. Re-run `just bench` and `just bench-asv`
 and update them when a library's fast paths change.
+
+The homepage, bebop.adamghill.com, is in the adamghill.com repo (`sites/bebop/`). It repeats the
+README's benchmark numbers, and its `llms.txt` repeats the install steps, settings and supported
+versions, so update it when those change.

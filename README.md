@@ -3,16 +3,16 @@
 Faster Django in one line. dj-bebop installs every library in the family: the same Django, the
 same output, less time per request.
 
-| library | speeds up | in production? |
+| library | speeds up | status |
 |---|---|---|
-| [dj-mint](https://github.com/adamghill/dj-mint) | ORM reads: model hydration in Rust, compiled-SQL reuse | yes |
-| [dj-fresco](https://github.com/adamghill/dj-fresco) | `<input>` widgets, date/number formatting | yes |
-| [dj-spry](https://github.com/adamghill/dj-spry) | `runserver` reloads, forked from a pre-warmed process | no: `[spry]` extra |
+| [dj-mint](https://github.com/adamghill/dj-mint) | ORM reads: model hydration in Rust, compiled-SQL reuse | alpha |
+| [dj-fresco](https://github.com/adamghill/dj-fresco) | `<input>` widgets, date/number formatting | alpha |
+| [dj-spry](https://github.com/adamghill/dj-spry) | `runserver` reloads, forked from a pre-warmed process | development only: `[spry]` extra |
 
 Each library promises output identical to stock Django and falls back to stock code
 whenever it can't prove that. dj-bebop adds no code paths of its own; it only installs them.
 
-**Prototype: not on PyPI yet.** To try it now, set up the checkouts in [Development](#development).
+**Alpha: not on PyPI yet.** To try it now, set up the checkouts in [Development](#development).
 Once it's released, installing it will be:
 
 ```bash
