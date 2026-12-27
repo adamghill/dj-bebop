@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "dj-bebop"
-version = "0.0.1"
+version = "0.1.0"
 description = "Faster Django in one line: dj-mint (ORM reads) and dj-fresco (UI layer), plus dj-spry (dev server) as an extra."
 readme = "README.md"
 requires-python = ">=3.11"

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.1.0
+
 First release: faster Django in one line, with output identical to stock Django.
 
 - Add `"dj_bebop"` for `INSTALLED_APPS`. It sets up dj-mint (faster ORM reads) and dj-fresco
