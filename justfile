@@ -16,6 +16,10 @@ sync:
 test *ARGS:
     .venv/bin/python -m pytest {{ ARGS }}
 
+# The lines and branches the tests miss: test them, delete them, or leave them on purpose
+coverage *ARGS:
+    .venv/bin/python -m pytest --cov=dj_bebop {{ ARGS }}
+
 # The CI matrix (python x django) locally, via nox + uv, against the sibling checkouts.
 # e.g. `just matrix -s tests-3.13`
 matrix *ARGS="-s tests":
