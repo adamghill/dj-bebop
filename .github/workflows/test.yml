@@ -1,18 +1,27 @@
 name: test
 
-# This repo is private, so its Actions minutes come from the monthly quota: CI runs only when
-# started by hand (Actions > test > Run workflow). `just check` and `just matrix` are the gate
-# before a PR merges (django-lib-conventions' docs/conventions.md, "test.yml").
+# Draft PRs don't run CI: steps are verified locally while in draft, and the full matrix runs
+# once a PR is marked ready for review (and on every later push), then again on main. A change to
+# docs only runs nothing.
 #
 # dj-bebop is tested against the released libraries, as its users get them: --no-sources skips
-# [tool.uv.sources] (the sibling checkouts `just matrix` uses). dj-mint and dj-fresco aren't on
-# PyPI yet, so `test` and `build` are off (`if: false`) until they're released.
+# [tool.uv.sources] (the sibling checkouts `just matrix` uses).
 on:
-  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore: ["**.md", "docs/**", "LICENSE"]
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths-ignore: ["**.md", "docs/**", "LICENSE"]
+
+# A new push to a PR cancels the PR's older run. Runs on main always finish.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   test:
-    if: false # until dj-mint and dj-fresco are on PyPI; then delete this line
+    if: github.event_name == 'push' || !github.event.pull_request.draft
     runs-on: ubuntu-latest
     timeout-minutes: 20
     strategy:
@@ -42,6 +51,7 @@ jobs:
         run: python -m pytest
 
   lint:
+    if: github.event_name == 'push' || !github.event.pull_request.draft
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -52,7 +62,7 @@ jobs:
           uvx ruff format --check src tests bench ci noxfile.py
 
   build:
-    if: false # until dj-mint and dj-fresco are on PyPI: installing the wheel resolves them there
+    if: github.event_name == 'push' || !github.event.pull_request.draft
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7

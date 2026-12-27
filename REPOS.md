@@ -90,9 +90,8 @@ entry. It adds no code paths of its own.
   `just test-django-suite-all`.
 - The siblings are editable path dependencies in `[tool.uv.sources]`, so `uv sync` picks up
   local changes in all three.
-- To be published. `just matrix` runs against the sibling checkouts. CI installs the released
-  libraries (`--no-sources`), so its `test` and `build` jobs are off until dj-mint and dj-fresco
-  are on PyPI.
+- `just matrix` runs against the sibling checkouts. CI installs the released libraries
+  (`--no-sources`).
 
 ## django-lib-conventions
 

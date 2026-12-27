@@ -12,8 +12,7 @@ same output, less time per request.
 Each library promises output identical to stock Django and falls back to stock code
 whenever it can't prove that. dj-bebop adds no code paths of its own; it only installs them.
 
-**Alpha: not on PyPI yet.** To try it now, set up the checkouts in [Development](#development).
-Once it's released, installing it will be:
+## Getting started
 
 ```bash
 pip install dj-bebop            # dj-mint + dj-fresco
