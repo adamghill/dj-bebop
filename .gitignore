@@ -16,6 +16,9 @@ build/
 .cache/
 bench*.json
 
+# ideas that aren't ready to share
+docs/ideas/
+
 # repos that aren't public yet (see REPOS.md)
 REPOS.local.md
 
