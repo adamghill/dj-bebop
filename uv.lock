@@ -230,6 +230,7 @@ name = "dj-bebop"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
+    { name = "dj-encore" },
     { name = "dj-fresco" },
     { name = "dj-mint" },
     { name = "django", version = "5.2.20", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
@@ -255,6 +256,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
+    { name = "dj-encore", editable = "../dj-encore" },
     { name = "dj-fresco", editable = "../dj-fresco" },
     { name = "dj-mint", editable = "../dj-mint" },
     { name = "dj-spry", marker = "extra == 'spry'", editable = "../dj-spry" },
@@ -271,6 +273,37 @@ dev = [
     { name = "ruff" },
     { name = "tblib" },
     { name = "ty", specifier = ">=1.4.0" },
+    { name = "tzdata" },
+]
+
+[[package]]
+name = "dj-encore"
+version = "0.1.0"
+source = { editable = "../dj-encore" }
+dependencies = [
+    { name = "django", version = "5.2.20", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "django", version = "6.1.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "django", specifier = ">=5.2" }]
+
+[package.metadata.requires-dev]
+bench = [
+    { name = "djangorestframework", specifier = ">=3.16" },
+    { name = "msgspec", specifier = ">=0.23.0" },
+    { name = "orjson", specifier = ">=3.13.0" },
+    { name = "simplejson", specifier = ">=4.3.0" },
+    { name = "ujson", specifier = ">=6.1.0" },
+]
+dev = [
+    { name = "hypothesis", specifier = ">=6.100" },
+    { name = "maturin", specifier = ">=1.5,<2" },
+    { name = "nox" },
+    { name = "pytest" },
+    { name = "pytest-cov" },
+    { name = "ruff" },
+    { name = "ty" },
     { name = "tzdata" },
 ]
 
@@ -303,7 +336,7 @@ dev = [
 
 [[package]]
 name = "dj-mint"
-version = "0.1.0"
+version = "0.2.0"
 source = { editable = "../dj-mint" }
 dependencies = [
     { name = "django", version = "5.2.20", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
@@ -315,6 +348,7 @@ requires-dist = [{ name = "django", specifier = ">=5.2" }]
 
 [package.metadata.requires-dev]
 dev = [
+    { name = "django-auto-prefetch", specifier = ">=1.14.0" },
     { name = "hypothesis", specifier = ">=6.100" },
     { name = "maturin", specifier = ">=1.5,<2" },
     { name = "nox" },
