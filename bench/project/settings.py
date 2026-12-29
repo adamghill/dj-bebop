@@ -3,7 +3,8 @@
 stock      plain Django
 mint       + dj_mint
 fresco     + dj_fresco
-bebop     + dj_bebop (both)
+encore     + dj_encore
+bebop      + dj_bebop (all three)
 """
 
 import os
@@ -12,6 +13,7 @@ MODES = {
     "stock": [],
     "mint": ["dj_mint"],
     "fresco": ["dj_fresco"],
+    "encore": ["dj_encore"],
     "bebop": ["dj_bebop"],
 }
 MODE = os.environ.get("BENCH_MODE", "stock")

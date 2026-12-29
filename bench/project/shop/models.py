@@ -1,3 +1,4 @@
+from django.core.serializers.json import DjangoJSONEncoder
 from django.db import models
 
 
@@ -41,3 +42,16 @@ class Review(models.Model):
     stars = models.PositiveSmallIntegerField()
     created = models.DateTimeField()
     verified = models.BooleanField(default=False)
+
+
+class Order(models.Model):
+    """bench/json_bench.py's rows for dj-encore. Not in the admin."""
+
+    uuid = models.UUIDField()
+    number = models.CharField(max_length=20)
+    customer = models.CharField(max_length=100)
+    quantity = models.IntegerField()
+    total = models.DecimalField(max_digits=10, decimal_places=2)
+    created = models.DateTimeField()
+    updated = models.DateTimeField()
+    details = models.JSONField(encoder=DjangoJSONEncoder, default=dict)

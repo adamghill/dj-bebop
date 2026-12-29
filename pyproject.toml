@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "dj-bebop"
 version = "0.1.0"
-description = "Faster Django in one line: dj-mint (ORM reads) and dj-fresco (UI layer), plus dj-spry (dev server) as an extra."
+description = "Faster Django in one line: dj-mint (ORM reads), dj-fresco (UI layer) and dj-encore (JSON), plus dj-spry (dev server) as an extra."
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }
@@ -31,6 +31,7 @@ dependencies = [
     "django>=5.2",
     "dj-mint>=0.1.0",
     "dj-fresco>=0.1.0",
+    "dj-encore>=0.1.0",
 ]
 
 [project.urls]
@@ -59,6 +60,7 @@ dev = [
 [tool.uv.sources]
 dj-mint = { path = "../dj-mint", editable = true }
 dj-fresco = { path = "../dj-fresco", editable = true }
+dj-encore = { path = "../dj-encore", editable = true }
 dj-spry = { path = "../dj-spry", editable = true }
 
 [tool.hatch.build.targets.wheel]

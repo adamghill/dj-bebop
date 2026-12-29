@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Add dj-encore, so `JsonResponse`, `json_script`, `JSONField(encoder=DjangoJSONEncoder)` and the
+  JSON serializers encode in Rust, with the same output as stock. `DJ_ENCORE = {"ENABLED": False}`
+  turns it off.
+
 ## 0.1.0
 
 First release: faster Django in one line, with output identical to stock Django.

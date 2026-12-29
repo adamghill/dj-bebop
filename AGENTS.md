@@ -17,10 +17,10 @@ layout and commands. Before you change a repo, read its `AGENTS.md`.
 - dj-mint (Rust fast path for ORM reads): `../dj-mint`. Clone from `git@github.com:adamghill/dj-mint.git` if missing.
 - dj-fresco (fast paths for widgets, dates and numbers): `../dj-fresco`. Clone from `git@github.com:adamghill/dj-fresco.git` if missing.
 - dj-spry (fast-reloading dev server, `manage.py dev`): `../dj-spry`. Clone from `git@github.com:adamghill/dj-spry.git` if missing.
-- dj-encore (DjangoJSONEncoder in Rust, byte-identical): `../dj-encore`. Native `default` and the narrow encoder built; not installed by dj-bebop yet.
+- dj-encore (DjangoJSONEncoder in Rust): `../dj-encore`. Clone from `git@github.com:adamghill/dj-encore.git` if missing.
 - django-lib-conventions (the base conventions, Claude Code hooks, Django-suite recipes, templates and `just audit`): `../django-lib-conventions`.
 - dj-lsp (a Django language server; follows the base conventions only): `../dj-lsp`.
-- dj-bebop (this folder, `git@github.com:adamghill/dj-bebop.git`): installs dj-mint and dj-fresco, plus dj-spry as the `[spry]` extra.
+- dj-bebop (this folder, `git@github.com:adamghill/dj-bebop.git`): installs dj-mint, dj-fresco and dj-encore, plus dj-spry as the `[spry]` extra.
 - Django source (optional): the local `django/django` clone at `$DJANGO_SRC`, a tag mirror for the Django-suite recipes. See `REPOS.md`.
 
 Commit in the repo you changed. A change that spans repos is one commit per repo. When you add,
@@ -46,9 +46,10 @@ dj-bebop adds no code paths of its own. `dj_bebop.apps` runs each library's own
 `manage.py dev` re-exports dj-spry's command.
 
 ```bash
-just sync                  # uv sync: sibling checkouts as editable path deps (builds dj-mint's Rust extension)
-just test                  # configuration tests + admin pages identical to stock
+just sync                  # uv sync: sibling checkouts as editable path deps (builds two Rust extensions)
+just test                  # configuration tests + admin pages and JSON identical to stock
 just bench                 # admin page timings: stock, mint, fresco, bebop
+just bench-json            # JSON timings: stock, mint, encore, bebop
 just bench-asv             # Django's own benchmarks (django-asv): stock vs bebop
 just lint                  # ruff check + format --check; `just fmt` fixes
 just type                  # ty on src/ (tests are left out)
@@ -57,8 +58,8 @@ just test-django-suite      # Django's own suite with every library installed (t
 just test-django-suite-all  # the same on Django 5.2, 6.0 and 6.1
 ```
 
-The README's benchmark tables say when they were measured. Re-run `just bench` and `just bench-asv`
-and update them when a library's fast paths change.
+The README's benchmark tables say when they were measured. Re-run `just bench`, `just bench-json` and
+`just bench-asv`, against the released libraries, and update them when a library's fast paths change.
 
 The homepage, bebop.adamghill.com, is in the adamghill.com repo (`sites/bebop/`). It repeats the
 README's benchmark numbers, and its `llms.txt` repeats the install steps, settings and supported

@@ -7,7 +7,7 @@ src := "src/dj_bebop"
 _default:
     just --list --unsorted --justfile {{ justfile() }}
 
-# Install dependencies (sibling checkouts, editable; builds dj-mint's Rust extension)
+# Install dependencies (sibling checkouts, editable; builds the Rust extensions of dj-mint and dj-encore)
 sync:
     uv sync
     uvx prek install
@@ -28,6 +28,10 @@ matrix *ARGS="-s tests":
 # Admin page timings: stock vs dj-mint vs dj-fresco vs dj-bebop
 bench *ARGS:
     .venv/bin/python bench/admin_bench.py {{ ARGS }}
+
+# JSON timings (JsonResponse, json_script, JSONField, serializers): stock vs dj-mint vs dj-encore vs dj-bebop
+bench-json *ARGS:
+    env -u PYTHONDONTWRITEBYTECODE .venv/bin/python bench/json_bench.py {{ ARGS }}
 
 # Django's own benchmarks (django-asv): stock vs dj-bebop. `--quick`, `--all`, `--bench REGEX`
 bench-asv *ARGS:
@@ -62,4 +66,4 @@ build:
 # django-suite.justfile)
 suite_settings := "djbebop_sqlite"
 suite_runtests_args := "--parallel=auto"
-suite_packages := '-e "$ROOT/../dj-mint" -e "$ROOT/../dj-fresco"'
+suite_packages := '-e "$ROOT/../dj-mint" -e "$ROOT/../dj-fresco" -e "$ROOT/../dj-encore"'

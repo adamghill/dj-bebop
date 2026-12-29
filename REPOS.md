@@ -24,7 +24,7 @@ shapes seen before.
 
 ## dj-fresco
 
-Byte-identical fast paths for Django's UI layer: rendering of the built-in form widgets,
+Fast paths for Django's UI layer: rendering of the built-in form widgets,
 `dateformat` and number localisation. It does not replace the template engine (that is
 django-rusty-templates' job).
 
@@ -65,7 +65,7 @@ decisions: `docs/adr/`.
 - Path: `../dj-encore`
 - Remote: `git@github.com:adamghill/dj-encore.git`. Clone it there if missing.
 - Package: `dj-encore`, module `dj_encore`, settings `DJ_ENCORE` (`ENABLED`, `PATCH`,
-  `NATIVE_TYPES`, `NATIVE_ENCODE`). Builds with maturin, per-Python wheels (no abi3).
+  `TYPES`, `ENCODE_PAYLOAD`). Builds with maturin, per-Python wheels (no abi3).
 - Layout: `src/lib.rs` (the engine), `src/narrow.rs` (the narrow encoder), `python/dj_encore/` (`encoder.py`, `selfcheck.py`,
   `patching.py`, `conf.py`, `apps.py`), `tests/unit`, `tests/bench`, `ci/` (Django-suite settings, mutation check),
   `docs/plan.md`, `docs/adr/`, `docs/research/`.
@@ -73,7 +73,7 @@ decisions: `docs/adr/`.
   `just compare` (json, simplejson, ujson, orjson, msgspec), `just bench-micro`,
   `just mutation-check`, `just lint`,
   `just type`, `just rust`, `just check`, `just test-django-suite`.
-- In dj-bebop: not yet; planned as a runtime dependency once the engine passes Django's suite.
+- In dj-bebop: a runtime dependency.
 
 ## dj-bebop (this repo)
 
@@ -84,12 +84,12 @@ entry. It adds no code paths of its own.
 - Remote: `git@github.com:adamghill/dj-bebop.git`.
 - Package: `dj-bebop`, module `dj_bebop`. No settings of its own.
 - Layout: `src/dj_bebop/` (`apps.py` runs each library's `ready()`,
-  `management/commands/dev.py`), `tests/`, `bench/` (admin benchmark project),
+  `management/commands/dev.py`), `tests/`, `bench/` (admin and JSON benchmark project),
   `ci/` (Django-suite settings), `docs/` (the dj-bebop layer of the conventions).
-- Commands: `just sync`, `just test`, `just bench`, `just lint`, `just test-django-suite`,
-  `just test-django-suite-all`.
+- Commands: `just sync`, `just test`, `just bench`, `just bench-json`, `just lint`,
+  `just test-django-suite`, `just test-django-suite-all`.
 - The siblings are editable path dependencies in `[tool.uv.sources]`, so `uv sync` picks up
-  local changes in all three.
+  local changes in all of them.
 - `just matrix` runs against the sibling checkouts. CI installs the released libraries
   (`--no-sources`).
 

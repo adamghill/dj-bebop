@@ -1,4 +1,5 @@
-"""Admin page timings: stock Django vs dj-mint, dj-fresco and dj-bebop (both).
+"""Admin page timings: stock Django vs dj-mint, dj-fresco and dj-bebop (all three
+libraries; dj-encore alone is left out: these pages encode no JSON it speeds up).
 
     .venv/bin/python bench/admin_bench.py [--quick] [--trials N] [--json out.json]
 
