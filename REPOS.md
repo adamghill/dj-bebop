@@ -24,7 +24,7 @@ shapes seen before.
 
 ## dj-fresco
 
-Byte-identical fast paths for Django's UI layer: rendering of the built-in form widgets,
+Fast paths for Django's UI layer: rendering of the built-in form widgets,
 `dateformat` and number localisation. It does not replace the template engine (that is
 django-rusty-templates' job).
 

@@ -17,7 +17,7 @@ layout and commands. Before you change a repo, read its `AGENTS.md`.
 - dj-mint (Rust fast path for ORM reads): `../dj-mint`. Clone from `git@github.com:adamghill/dj-mint.git` if missing.
 - dj-fresco (fast paths for widgets, dates and numbers): `../dj-fresco`. Clone from `git@github.com:adamghill/dj-fresco.git` if missing.
 - dj-spry (fast-reloading dev server, `manage.py dev`): `../dj-spry`. Clone from `git@github.com:adamghill/dj-spry.git` if missing.
-- dj-encore (DjangoJSONEncoder in Rust, byte-identical): `../dj-encore`. Clone from `git@github.com:adamghill/dj-encore.git` if missing.
+- dj-encore (DjangoJSONEncoder in Rust): `../dj-encore`. Clone from `git@github.com:adamghill/dj-encore.git` if missing.
 - django-lib-conventions (the base conventions, Claude Code hooks, Django-suite recipes, templates and `just audit`): `../django-lib-conventions`.
 - dj-lsp (a Django language server; follows the base conventions only): `../dj-lsp`.
 - dj-bebop (this folder, `git@github.com:adamghill/dj-bebop.git`): installs dj-mint, dj-fresco and dj-encore, plus dj-spry as the `[spry]` extra.
