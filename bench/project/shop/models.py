@@ -45,7 +45,7 @@ class Review(models.Model):
 
 
 class Order(models.Model):
-    """bench/json_bench.py's rows, with the types a JSON API sends. Not in the admin."""
+    """bench/json_bench.py's rows for dj-encore. Not in the admin."""
 
     uuid = models.UUIDField()
     number = models.CharField(max_length=20)
