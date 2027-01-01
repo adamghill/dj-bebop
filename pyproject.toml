@@ -48,7 +48,7 @@ spry = ["dj-spry>=0.1.0"]
 dev = [
     "asv",  # just bench-asv
     "dj-spry",
-    "pytest",
+    "pytest>=9",
     "pytest-cov",
     "tblib",  # Django's parallel test runner needs it to report failures
     "ruff",
@@ -66,7 +66,7 @@ dj-spry = { path = "../dj-spry", editable = true }
 [tool.hatch.build.targets.wheel]
 packages = ["src/dj_bebop"]
 
-[tool.pytest.ini_options]
+[tool.pytest]
 testpaths = ["tests"]
 pythonpath = ["tests", "bench"]
 
@@ -122,3 +122,6 @@ include = ["src"]
 
 [tool.ty.environment]
 python = ".venv"
+
+[tool.django-lib-conventions.skip]
+typeguard = "there are few type hints to check yet (see dj-bebop's docs/conventions.md)"
