@@ -268,7 +268,7 @@ provides-extras = ["spry"]
 dev = [
     { name = "asv" },
     { name = "dj-spry", editable = "../dj-spry" },
-    { name = "pytest" },
+    { name = "pytest", specifier = ">=9" },
     { name = "pytest-cov" },
     { name = "ruff" },
     { name = "tblib" },
@@ -300,7 +300,7 @@ dev = [
     { name = "hypothesis", specifier = ">=6.100" },
     { name = "maturin", specifier = ">=1.5,<2" },
     { name = "nox" },
-    { name = "pytest" },
+    { name = "pytest", specifier = ">=9" },
     { name = "pytest-cov" },
     { name = "ruff" },
     { name = "ty" },
@@ -325,7 +325,7 @@ dev = [
     { name = "jinja2" },
     { name = "nox" },
     { name = "pyinstrument" },
-    { name = "pytest" },
+    { name = "pytest", specifier = ">=9" },
     { name = "pytest-cov" },
     { name = "pytest-django", specifier = ">=4.9" },
     { name = "ruff" },
@@ -353,7 +353,7 @@ dev = [
     { name = "maturin", specifier = ">=1.5,<2" },
     { name = "nox" },
     { name = "psycopg", extras = ["binary", "pool"], specifier = ">=3.1" },
-    { name = "pytest" },
+    { name = "pytest", specifier = ">=9" },
     { name = "pytest-benchmark" },
     { name = "pytest-cov" },
     { name = "pytest-django", specifier = ">=4.9" },
@@ -364,7 +364,7 @@ dev = [
 
 [[package]]
 name = "dj-spry"
-version = "0.1.0"
+version = "0.2.0"
 source = { editable = "../dj-spry" }
 dependencies = [
     { name = "django", version = "5.2.20", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
@@ -386,7 +386,7 @@ dev = [
     { name = "django-watchfiles" },
     { name = "djangorestframework" },
     { name = "nox" },
-    { name = "pytest" },
+    { name = "pytest", specifier = ">=9" },
     { name = "pytest-cov" },
     { name = "ruff", specifier = ">=0.17" },
     { name = "ty" },
